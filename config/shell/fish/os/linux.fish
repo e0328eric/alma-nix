@@ -173,6 +173,10 @@ function mathbook
     cd ~/pCloud/Math
 end
 
+function papers
+    cd ~/pCloud/TeX_Documents/Papers
+end
+
 function teachingf
     cd ~/pCloud/TeX_Documents/TF
 end
