@@ -53,6 +53,7 @@ in
     streamlink
     swayimg
     synologyDriveClient
+    tack
     texliveFull
     thunderbird-latest
     tree-sitter

@@ -7,7 +7,7 @@ pkgs.stdenv.mkDerivation {
     url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb";
     # This URL tracks latest; update the version and hash together when upgrading.
     # Get the new hash with: nix-prefetch-url <url>
-    sha256 = "sha256-6wgxxzTxVPk/jrzw4X0RjaDep9wXN9xhoecURDdb8ZA=";
+    sha256 = "sha256-6Ks435bWBw/V1FgqYGSQY3coJDu1Kentrhmz8KbmZNI=";
   };
 
   nativeBuildInputs = with pkgs; [

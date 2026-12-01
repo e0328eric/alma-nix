@@ -38,6 +38,7 @@ in
     ninja
     nushell
     ripgrep
+    tack
     (pkgs.rustup.overrideAttrs (oldAttrs: {
       doCheck = false;
     }))

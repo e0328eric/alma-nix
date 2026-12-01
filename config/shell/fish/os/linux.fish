@@ -88,17 +88,19 @@ function nixrootpkg
 end
 
 function nixnix
-    sudo nixos-rebuild switch --flake ~/.nixos#almanixos
+    sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
 end
 
 function nixupdate
-    cp $HOME/.nixos/flake.lock $HOME/.nixos/flake.lock.old
-    sudo nix flake update nixpkgs
+    tackupdate nixpkgs
 end
 
-function flakeupdate
-    cp $HOME/.nixos/flake.lock $HOME/.nixos/flake.lock.old
-    sudo nix flake update
+function tackupdate
+    pushd ~/.nixos; or return
+    tack update $argv
+    set -l update_status $status
+    popd
+    return $update_status
 end
 
 function nixgc

@@ -730,8 +730,14 @@ alias rm        = chre rm
 alias pbcopy    = wl-copy
 alias bg        = job spawn
 alias fg        = job unfreeze
-alias nixnix    = sudo nixos-rebuild switch --flake ~/.nixos#almanixos
-alias nixupdate = sudo nixos-rebuild switch --upgrade --flake ~/.nixos#almanixos
+alias nixnix    = sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
+
+def nixupdate [] {
+    cd ~/.nixos
+    tack update nixpkgs
+    nixnix
+}
+
 alias nixgc     = nix-collect-garbage
 alias nixpkg    = nvim ~/.nixos/nix/home/packages.nix
 

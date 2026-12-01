@@ -1,15 +1,28 @@
 ## First Installation
 use the command when installing
 ```
-nixos-install --flake /mnt/etc/nixos#almanixos
+NIX_CONFIG='extra-experimental-features = nix-command flakes' \
+    ALMA_INSTALL=1 nixos-install --file /mnt/etc/nixos/system.nix --attr almanixos
 nixos-enter --root /mnt -c 'passwd almagest'
 reboot
 ```
 
 ## Update NixOS
 ```
-sudo nixos-rebuild switch --flake ~/.nixos#almanixos
+sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
 ```
+
+## Update Tack pins
+
+Run Tack from the repository root. Commit `.tack/pins.toml` and
+`.tack/pins.lock.json` with any pin changes.
+
+```console
+cd ~/.nixos
+tack update nixpkgs
+```
+
+Use `tack update` to update all pins, then run the rebuild command above.
 
 ## Garbage Collecting
 ```
@@ -229,7 +242,7 @@ Apply the configuration and reboot once so the `uhid` module, device permissions
 and user service are active:
 
 ```console
-sudo nixos-rebuild switch --flake ~/.nixos#almanixos
+sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
 reboot
 ```
 
@@ -262,8 +275,6 @@ After applying the updated package, restart it with
 containing `fingerprint verification timed out` means verification did not
 complete; the service can remain running normally after this error.
 
-To include a newly added package patch before it is tracked by Git, rebuild from
-the repository root with `sudo nixos-rebuild switch --flake "path:$PWD#almanixos"`.
 If testing with the temporary service override
 `/run/user/1000/systemd/user/linux-id.service.d/90-passkey-keepalive.conf`, remove
 that file after rebuilding, then run `systemctl --user daemon-reload` and

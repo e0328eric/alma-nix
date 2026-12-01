@@ -73,7 +73,7 @@ in
   # dconf
   programs.dconf.enable = true;
 
-  # enable flake
+  # Tack's resolver uses Nix's fetchTree support.
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

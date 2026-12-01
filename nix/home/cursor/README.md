@@ -12,7 +12,7 @@ does not turn the images into vector artwork.
 After changing the source cursors, rebuild from the repository root:
 
 ```sh
-sudo nixos-rebuild switch --flake "path:$PWD#almanixos"
+sudo nixos-rebuild switch --file ./system.nix --attr almanixos
 ```
 
 The `path:` form also includes the new Nix file before it is tracked by Git.

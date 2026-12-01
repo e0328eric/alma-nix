@@ -67,6 +67,7 @@ cp -rv !(.git) ..
 
 echo "Installing NixOS"
 
-ALMA_INSTALL=1 nixos-install --impure --flake /mnt/etc/nixos#almanixos
+NIX_CONFIG='extra-experimental-features = nix-command flakes' \
+    ALMA_INSTALL=1 nixos-install --file /mnt/etc/nixos/system.nix --attr almanixos
 nixos-enter --root /mnt -c 'passwd almagest'
 reboot
