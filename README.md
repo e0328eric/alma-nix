@@ -229,6 +229,20 @@ Here, the followings are available finger names
 - right-ring-finger
 - right-little-finger
 
+### Install SOOPLiveViewer
+
+```
+set -x WINEPREFIX ~/.wine-soop
+wineboot -i
+wine ~/Downloads/SOOPLiveViewer_installer.exe
+```
+
+It will then be at `~/.wine-soop/drive_c/users/almagest/AppData/Local/SOOP/`, and you can start it with:
+
+```
+WINEPREFIX=~/.wine-soop wine ~/.wine-soop/drive_c/users/almagest/AppData/Local/SOOP/SOOPLiveViewer.exe
+```
+
 ### Passkeys on this laptop
 
 `nix/root/passkeys.nix` runs [linux-id](https://github.com/matejsmycka/linux-id)
