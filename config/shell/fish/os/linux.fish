@@ -88,7 +88,7 @@ function nixrootpkg
 end
 
 function nixnix
-    sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
+    sudo nixos-rebuild switch --flake ~/.nixos#almanixos
 end
 
 function nixupdate

@@ -2,14 +2,14 @@
 use the command when installing
 ```
 NIX_CONFIG='extra-experimental-features = nix-command flakes' \
-    ALMA_INSTALL=1 nixos-install --file /mnt/etc/nixos/system.nix --attr almanixos
+    ALMA_INSTALL=1 nixos-install --impure --flake /mnt/etc/nixos#almanixos
 nixos-enter --root /mnt -c 'passwd almagest'
 reboot
 ```
 
 ## Update NixOS
 ```
-sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
+sudo nixos-rebuild switch --flake ~/.nixos#almanixos
 ```
 
 ## Update Tack pins
@@ -242,7 +242,7 @@ Apply the configuration and reboot once so the `uhid` module, device permissions
 and user service are active:
 
 ```console
-sudo nixos-rebuild switch --file ~/.nixos/system.nix --attr almanixos
+sudo nixos-rebuild switch --flake ~/.nixos#almanixos
 reboot
 ```
 

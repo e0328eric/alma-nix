@@ -2,18 +2,32 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 let
+  inputs = import ./.tack;
   nix_vars = import ./variables.nix;
   mainWm = nix_vars.mainWm or "niri";
   system = "x86_64-linux";
+  isInstall = builtins.getEnv "ALMA_INSTALL" == "1";
+
+  nixosHardwareModule = nix_vars.nixosHardwareModule or "lenovo-legion-16irx9h";
+  nixosHardwareModules =
+    if nixosHardwareModule == null || nixosHardwareModule == "" then
+      [ ]
+    else if builtins.hasAttr nixosHardwareModule inputs.nixos-hardware.nixosModules then
+      [ inputs.nixos-hardware.nixosModules.${nixosHardwareModule} ]
+    else
+      throw "Unknown nixos-hardware module '${nixosHardwareModule}'. Check variables.nix.";
 in
 {
   imports = [
     ./hardware-configuration.nix
+    inputs.stylix.nixosModules.stylix
+    inputs.aagl.nixosModules.default
+    inputs.mangowm.nixosModules.mango
     inputs.honkai-railway-grub-theme.nixosModules.${system}.default
+    ./nix/root/overlays.nix
     #./nix/root/boot.nix
     ./nix/root/boot-honkai.nix
     ./nix/root/languages.nix
@@ -31,7 +45,15 @@ in
     ./nix/root/gnome-keyring.nix
     ./nix/root/passkeys.nix
     ./nix/root/fhs
+  ]
+  ++ nixosHardwareModules
+  ++ lib.optionals (!isInstall) [
+    inputs.home-manager.nixosModules.home-manager
+    ./nix/root/home-manager.nix
   ];
+
+  # Make tack inputs available to every NixOS module as the `inputs` argument.
+  _module.args.inputs = inputs;
 
   # set permitions for /game directory
   systemd.tmpfiles.rules = [
