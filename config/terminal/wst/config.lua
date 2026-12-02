@@ -13,16 +13,16 @@ return {
   window_opacity = 0.8,
 
   colors = {
-    primary = { foreground = "#bdbdbd", background = "#080808" },
-    cursor = { text = "#080808", cursor = "#9e9e9e" },
-    selection = { text = "#080808", background = "#b2ceee" },
+    primary = { foreground = "#d9d7ce", background = "#161616" },
+    cursor = { text = "#080808", cursor = "#ffcc66" },
+    selection = { text = "#080808", background = "#343f4c" },
     normal = {
-      black = "#323437", red = "#ff5454", green = "#8cc85f", yellow = "#e3c78a",
-      blue = "#80a0ff", magenta = "#cf87e8", cyan = "#79dac8", white = "#c6c6c6",
+      black = "#191e2a", red = "#ed8274", green = "#a6cc70", yellow = "#fad07b",
+      blue = "#6dcbfa", magenta = "#cfbafa", cyan = "#90e1c6", white = "#c7c7c7",
     },
     bright = {
-      black = "#949494", red = "#ff5189", green = "#36c692", yellow = "#c6c684",
-      blue = "#74b2ff", magenta = "#ae81ff", cyan = "#85dc85", white = "#e4e4e4",
+      black = "#686868", red = "#f28779", green = "#bae67e", yellow = "#ffd580",
+      blue = "#73d0ff", magenta = "#d4bfff", cyan = "#95e6cb", white = "#ffffff",
     },
   },
   close_on_exit = true,
