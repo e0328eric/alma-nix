@@ -112,6 +112,14 @@ hl.config({
     },
 })
 
+-- Don't auto-switch HDMI monitor to HDR on fullscreen video
+-- (causes a blackout + very dim picture on the BOE HDMI display)
+hl.config({
+    render = {
+        cm_auto_hdr = 0,
+    },
+})
+
 
 ---------------
 ---- INPUT ----
