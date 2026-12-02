@@ -19,6 +19,7 @@ let
     ghostty = "terminal/ghostty";
     kitty = "terminal/kitty";
     foot = "terminal/foot";
+    wst = "terminal/wst";
     waybar = "bar/waybar";
     vesti = "vesti";
     qutebrowser = "qutebrowser";
