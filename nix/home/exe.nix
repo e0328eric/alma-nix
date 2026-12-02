@@ -8,6 +8,7 @@ let
     "zls"
     "ae"
     "fls"
+    "wst"
   ];
 in
 {

@@ -105,7 +105,11 @@ in
   nixpkgs.config.allowUnfree = true;
   # gtk2 is marked broken (EOL); still needed by lutris' FHS env and the
   # matlab/mathematica FHS envs. Must be gone before NixOS 27.05.
-  nixpkgs.config.problems.handlers."gtk+".broken = "warn";
+  # Silenced (was "warn"); revisit when nixpkgs actually drops gtk2.
+  nixpkgs.config.problems.handlers."gtk+".broken = "ignore";
+
+  # aagl has no release-27.05 branch yet; release-26.11 is its latest.
+  aagl.enableNixpkgsReleaseBranchCheck = false;
 
   # Open ports in the firewall.
   networking.firewall.enable = true;

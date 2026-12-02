@@ -2,6 +2,9 @@
 {
   stylix = {
     enable = true;
+    # Stylix master tracks unstable but still reports an older release number;
+    # there is no matching Stylix branch for nixpkgs 27.05 yet.
+    enableReleaseChecks = false;
     # the list of which
     # https://github.com/tinted-theming/schemes/tree/spec-0.11/base16
     #base16Scheme = "${pkgs.base16-schemes}/share/themes/oxocarbon-dark.yaml";

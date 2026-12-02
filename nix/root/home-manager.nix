@@ -6,6 +6,7 @@
     extraSpecialArgs = { inherit inputs; };
     users.almagest = {
       imports = [ ../../home.nix ];
+      stylix.enableReleaseChecks = false;
     };
     backupFileExtension = "backup";
   };
