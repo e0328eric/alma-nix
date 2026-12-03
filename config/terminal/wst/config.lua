@@ -10,7 +10,7 @@ return {
   font_family = "D2KodingLigature Nerd Font Mono",
   font_size = 13,
   font_ligatures = true,
-  window_opacity = 1.0,
+  window_opacity = 0.8,
 
   colors = {
     primary = { foreground = "#d9d7ce", background = "#161616" },
