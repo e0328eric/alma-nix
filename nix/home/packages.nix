@@ -1,9 +1,14 @@
 # packages installed only on almagest user using home-manager
 
-{ pkgs, lib, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   synologyDriveClient = pkgs.callPackage ./synology-drive.nix { };
-  codexDesktop = pkgs.callPackage ./codex.nix { };
+  inherit (import ./codex.nix { inherit inputs lib pkgs; }) codexCli codexDesktop;
   comfyui = pkgs.callPackage ./comfyui.nix { };
 in
 {
@@ -16,7 +21,7 @@ in
     cdecl
     cloc
     claude-code
-    codex
+    codexCli
     codexDesktop
     discord
     dunst

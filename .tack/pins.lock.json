@@ -1,4 +1,9 @@
 {
+  "$declared": {
+    "codex-cli": "https://github.com/openai/codex/releases/download/{tag}/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "nixos-hardware": "github:NixOS/nixos-hardware/master",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable"
+  },
   "aagl": {
     "type": "github",
     "owner": "ezKEa",
@@ -6,6 +11,14 @@
     "rev": "c1c5ddf9bf69b7c8c8ebd5fe05ac18254571a0c2",
     "narHash": "sha256-UVhbnly2rKJ/oe1Gpx6xzNFsQDYszhyQZL7xycThGgY=",
     "lastModified": 1796086594
+  },
+  "codex-cli": {
+    "type": "fixed",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "sha256-OFrSO6blyD/s09uo4B8Dsao/htGD4IKKDnr4aZ8NuFA=",
+    "unpack": "file",
+    "tag": "rust-v0.177.3",
+    "version": "0.177.3"
   },
   "home-manager": {
     "type": "github",
@@ -35,17 +48,19 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
-    "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
-    "lastModified": 1795958226
+    "rev": "0837393fc236f9decb96b58db40e637cef852410",
+    "narHash": "sha256-vEeIESsXzY8A7cbv5ZdZ47ManqEcfrxcX6qUUvoxqQU=",
+    "lastModified": 1796906369,
+    "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-    "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
-    "lastModified": 1795911899
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+    "lastModified": 1796840808,
+    "public": true
   },
   "noctalia": {
     "type": "github",

@@ -55,8 +55,17 @@ function ls
     fls --icons $argv
 end
 
-function nnn
-    fls --tui $argv
+# A program cannot change its parent shell's directory, so fls writes where
+# `q` or `Esc` left it to --cd-file and this function does the cd.
+function nnn --description 'fls --tui, then cd to where q or Esc left it'
+    set -l cd_file (mktemp)
+    fls --tui --cd-file $cd_file $argv
+    set -l fls_status $status
+    if test -s $cd_file
+        cd (cat $cd_file)
+    end
+    command rm -f $cd_file
+    return $fls_status
 end
 
 function sl
