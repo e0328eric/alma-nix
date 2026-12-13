@@ -27,9 +27,11 @@ in
     go
     gnumake
     git
+    glfw3
     kitty
     kmod
     libfido2
+    libGL
     libinput
     lld
     llvmPackages_22.clang
